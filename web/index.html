@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gention Tienda</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div id="mensajeGlobal" class="mensaje-global oculta"></div>
+    <!-- LOGIN -->
+    <div id="login" class="login-contenedor">
+        <div class="login-card">
+            <h1>GentionTienda</h1>
+            <p>Sistema de gestión de tienda</p>
+
+            <input type="text" id="usuarioLogin" placeholder="Usuario">
+            <input type="password" id="claveLogin" placeholder="Contraseña">
+
+            <button onclick="iniciarSesion()">Ingresar</button>
+
+            <small>Usuario: admin | Clave: 1234</small>
+        </div>
+    </div>
+
+    <!-- APLICACION PRINCIPAL -->
+    <div id="appPrincipal" class="app oculta">
+
+        <aside class="menu">
+            <h2>GentionTienda</h2>
+
+            <p id="usuarioActualTexto" class="usuario-actual"></p>
+
+            <button onclick="mostrarVista('dashboard')">Dashboard</button>
+            <button onclick="mostrarVista('productos')">Productos</button>
+            <button onclick="mostrarVista('ventas')">Ventas</button>
+            <button onclick="mostrarVista('finanzas')">Finanzas</button>
+            <button onclick="mostrarVista('reportes')">Reportes</button>
+
+            <button class="btn-salir" onclick="cerrarSesion()">Cerrar sesión</button>
+        </aside>
+
+        <main class="contenido">
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="vista activa">
+                <h1>Dashboard</h1>
+
+                <div class="tarjetas">
+                    <div class="tarjeta">
+                        <h3>Total vendido</h3>
+                        <p id="totalVendido">S/ 0.00</p>
+                    </div>
+
+                    <div class="tarjeta">
+                        <h3>Productos</h3>
+                        <p id="cantidadProductos">0</p>
+                    </div>
+
+                    <div class="tarjeta">
+                        <h3>Ventas</h3>
+                        <p id="cantidadVentas">0</p>
+                    </div>
+
+                    <div class="tarjeta">
+                        <h3>Ganancia neta</h3>
+                        <p id="gananciaNeta">S/ 0.00</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PRODUCTOS -->
+            <section id="productos" class="vista">
+                <h1>Productos</h1>
+
+                <div class="formulario">
+                    <input type="text" id="nombreProducto" placeholder="Nombre del producto">
+                    <input type="number" id="precioProducto" placeholder="Precio" min="0.10" step="0.10">
+                    <input type="number" id="stockProducto" placeholder="Stock" min="0" step="1">
+                    <button onclick="agregarProducto()">Agregar producto</button>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Producto</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaProductos"></tbody>
+                </table>
+            </section>
+
+            <!-- VENTAS -->
+            <section id="ventas" class="vista">
+                <h1>Ventas</h1>
+
+                <div class="formulario">
+                    <select id="productoVenta"></select>
+                    <input type="number" id="cantidadVenta" placeholder="Cantidad" min="1" step="1">
+                    <button onclick="realizarVenta()">Realizar venta</button>
+                </div>
+
+                <h3>Historial de ventas</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Producto</th>
+                            <th>Cantidad</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaVentas"></tbody>
+                </table>
+            </section>
+
+            <!-- FINANZAS -->
+            <section id="finanzas" class="vista">
+                <h1>Finanzas</h1>
+
+                <h3>Registrar gasto</h3>
+                <div class="formulario">
+                    <input type="text" id="descripcionGasto" placeholder="Descripción del gasto">
+                    <input type="number" id="montoGasto" placeholder="Monto" min="0.10" step="0.10">
+                    <button onclick="registrarGasto()">Registrar gasto</button>
+                </div>
+
+                <h3>Registrar inversión</h3>
+                <div class="formulario">
+                    <input type="text" id="descripcionInversion" placeholder="Descripción de la inversión">
+                    <input type="number" id="montoInversion" placeholder="Monto" min="0.10" step="0.10">
+                    <button onclick="registrarInversion()">Registrar inversión</button>
+                </div>
+
+                <p>Total gastos: <strong id="totalGastos">S/ 0.00</strong></p>
+                <p>Total inversiones: <strong id="totalInversiones">S/ 0.00</strong></p>
+
+                <h3>Historial financiero</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Tipo</th>
+                            <th>Descripción</th>
+                            <th>Monto</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaFinanzas"></tbody>
+                </table>
+            </section>
+
+            <!-- REPORTES -->
+            <section id="reportes" class="vista">
+                <h1>Reportes</h1>
+
+                <div class="reporte">
+                    <p>Total vendido: <strong id="reporteVendido">S/ 0.00</strong></p>
+                    <p>Total gastos: <strong id="reporteGastos">S/ 0.00</strong></p>
+                    <p>Total inversiones: <strong id="reporteInversiones">S/ 0.00</strong></p>
+                    <p>Ganancia neta: <strong id="reporteGanancia">S/ 0.00</strong></p>
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

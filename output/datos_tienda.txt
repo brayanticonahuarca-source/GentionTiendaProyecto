@@ -1,0 +1,11 @@
+Venta registrada correctamente
+Total vendido: S/ 11.800000
+Ganancia neta: S/ -568.200000
+Venta registrada correctamente
+Total vendido: S/ 11.800000
+Ganancia neta: S/ -568.200000
+Venta registrada correctamente
+Total vendido: S/ 11.800000
+Gastos: S/ 80.000000
+Inversiones: S/ 500.000000
+Ganancia neta: S/ -568.200000
